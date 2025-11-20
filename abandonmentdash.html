@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./abandonmentdash.css" />
+  </head>
+  <body>
+    <div
+      class="wrap"
+      role="application"
+      aria-label="Cart abandonment dashboard"
+    >
+      <!-- LEFT: Filters / Controls -->
+      <aside class="sidebar" aria-label="Filters">
+        <div class="brand" aria-hidden="true">
+          <div class="logo">CA</div>
+          <div>
+            <h2>Cart Analytics</h2>
+            <p>Abandonment & Recovery</p>
+          </div>
+        </div>
+
+        <div class="filters" role="region" aria-label="Search and filters">
+          <div class="field">
+            <label for="q">Search customers / email</label>
+            <input
+              class="input"
+              id="q"
+              type="text"
+              placeholder="Jane, john@example.com, INV..."
+            />
+          </div>
+
+          <div class="field">
+            <label for="range">Date range</label>
+            <select class="select" id="range">
+              <option>This week</option>
+              <option>This month</option>
+              <option>Last 30 days</option>
+              <option>Custom range...</option>
+            </select>
+          </div>
+
+          <div class="recoverystat-field">
+            <label>Recovery status</label>
+            <div class="status-filters" role="list">
+              <button class="chip active" role="listitem">All</button>
+              <button class="chip" role="listitem">Not contacted</button>
+              <button class="chip" role="listitem">Email sent</button>
+              <button class="chip" role="listitem">Opened</button>
+              <button class="chip" role="listitem">Clicked</button>
+              <button class="chip" role="listitem">Recovered</button>
+            </div>
+          </div>
+
+          <div class="minmax-field">
+            <label for="cart-value">Cart value</label>
+            <div class="cart-value-container">
+              <input
+                class="input"
+                id="cart-value-min"
+                type="number"
+                placeholder="min"
+                style="flex: 1"
+              />
+              <input
+                class="input"
+                id="cart-value-max"
+                type="number"
+                placeholder="max"
+                style="flex: 1"
+              />
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px; margin-top: 6px">
+            <button class="small-btn">Apply</button>
+            <button class="small-btn">Reset</button>
+          </div>
+
+          <div style="margin-top: 14px">
+            <label class="hint">Quick actions</label>
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                margin-top: 8px;
+              "
+            >
+              <button class="action-btn">Resend last email</button>
+              <button class="action-btn">Export CSV</button>
+              <button class="action-btn">Create segment</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER: KPIs + list -->
+      <main class="main" aria-live="polite">
+        <section class="kpis">
+          <div class="kpi card">
+            <div class="left">
+              <div class="title">Abandonment Rate</div>
+              <div class="value">45.2%</div>
+            </div>
+            <svg
+              class="spark"
+              viewBox="0 0 100 30"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <polyline
+                points="0,25 10,20 20,10 30,14 40,8 50,12 60,6 70,8 80,4 90,6 100,3"
+                fill="none"
+                stroke="rgba(124,58,237,0.9)"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+
+          <div class="kpi card">
+            <div class="left">
+              <div class="title">Recovery Rate</div>
+              <div class="value">8.9%</div>
+            </div>
+            <svg
+              class="spark"
+              viewBox="0 0 100 30"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <polyline
+                points="0,24 10,20 20,18 30,16 40,12 50,10 60,12 70,10 80,8 90,6 100,6"
+                fill="none"
+                stroke="rgba(6,182,212,0.9)"
+                stroke-width="2"
+              />
+            </svg>
+          </div>
+
+          <div class="kpi card">
+            <div class="left">
+              <div class="title">Recovered Revenue</div>
+              <div class="value">$9,120</div>
+            </div>
+            <svg
+              class="spark"
+              viewBox="0 0 100 30"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <polyline
+                points="0,26 10,18 20,14 30,12 40,10 50,8 60,10 70,14 80,10 90,8 100,6"
+                fill="none"
+                stroke="rgba(16,185,129,0.9)"
+                stroke-width="2"
+              />
+            </svg>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="table-head">
+            <h3>Abandoned Carts</h3>
+            <div class="actions">
+              <button class="action-btn">Bulk select</button>
+              <button class="action-btn">Export</button>
+              <button class="action-btn primary">Send campaign</button>
+            </div>
+          </div>
+
+          <div class="list" role="list" aria-label="Abandoned carts list">
+            <!-- Row 1 -->
+            <div class="row" role="listitem" aria-label="Abandoned cart Jane D">
+              <div class="customer">
+                <div class="avatar">JD</div>
+                <div class="cust-meta">
+                  <div class="name">Jane Doe</div>
+                  <div class="email">jane.doe@example.com</div>
+                </div>
+              </div>
+
+              <div class="products" title="Products left in cart">
+                <div class="product-pill">
+                  <div class="product-thumb">❖</div>
+                  <div class="product-name">Wireless Headphones</div>
+                </div>
+                <div class="product-pill">
+                  <div class="product-thumb">◈</div>
+                  <div class="product-name">Charging Stand</div>
+                </div>
+              </div>
+
+              <div class="cart-value">
+                <div class="muted">Cart value</div>
+                <div style="font-weight: 800">$199.00</div>
+              </div>
+
+              <div class="status-cell">
+                <div class="muted">Recovery</div>
+                <div style="margin-top: 6px">
+                  <span class="status-label sent">Email sent • 1h ago</span>
+                </div>
+              </div>
+
+              <div
+        
+              >
+                <button class="action-btn">Resend</button>
+                <button class="action-btn primary">Add coupon</button>
+              </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="row" role="listitem" aria-label="Abandoned cart Alex P">
+              <div class="customer">
+                <div class="avatar">AP</div>
+                <div class="cust-meta">
+                  <div class="name">Alex Parker</div>
+                  <div class="email">alex.parker@mail.com</div>
+                </div>
+              </div>
+
+              <div class="products">
+                <div class="product-pill">
+                  <div class="product-thumb">✦</div>
+                  <div class="product-name">Smart Light Pack</div>
+                </div>
+              </div>
+
+              <div class="cart-value">
+                <div class="muted">Cart value</div>
+                <div style="font-weight: 800">$79.00</div>
+              </div>
+
+              <div class="status-cell">
+                <div class="muted">Recovery</div>
+                <div style="margin-top: 6px">
+                  <span class="status-label opened">Opened • 3h ago</span>
+                </div>
+              </div>
+
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 8px;
+                  align-items: flex-end;
+                "
+              >
+                <button class="action-btn">View</button>
+                <button class="action-btn">Add note</button>
+              </div>
+            </div>
+
+            <!-- Row 3 -->
+            <div
+              class="row"
+              role="listitem"
+              aria-label="Abandoned cart Robert K"
+            >
+              <div class="customer">
+                <div class="avatar">RK</div>
+                <div class="cust-meta">
+                  <div class="name">Robert King</div>
+                  <div class="email">robertk@shop.co</div>
+                </div>
+              </div>
+
+              <div class="products">
+                <div class="product-pill">
+                  <div class="product-thumb">✶</div>
+                  <div class="product-name">Running Shoes</div>
+                </div>
+                <div class="product-pill">
+                  <div class="product-thumb">◆</div>
+                  <div class="product-name">Socks (3)</div>
+                </div>
+              </div>
+
+              <div class="cart-value">
+                <div class="muted">Cart value</div>
+                <div style="font-weight: 800">$132.00</div>
+              </div>
+
+              <div class="status-cell">
+                <div class="muted">Recovery</div>
+                <div style="margin-top: 6px">
+                  <span class="status-label not">Not contacted</span>
+                </div>
+              </div>
+
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 8px;
+                  align-items: flex-end;
+                "
+              >
+                <button class="action-btn">Invite</button>
+                <button class="action-btn">SMS</button>
+              </div>
+            </div>
+
+            <!-- Row 4 -->
+            <div
+              class="row"
+              role="listitem"
+              aria-label="Abandoned cart Maria S"
+            >
+              <div class="customer">
+                <div class="avatar">MS</div>
+                <div class="cust-meta">
+                  <div class="name">Maria Stokes</div>
+                  <div class="email">maria.s@domain.com</div>
+                </div>
+              </div>
+
+              <div class="products">
+                <div class="product-pill">
+                  <div class="product-thumb">✷</div>
+                  <div class="product-name">Backpack — Grey</div>
+                </div>
+              </div>
+
+              <div class="cart-value">
+                <div class="muted">Cart value</div>
+                <div style="font-weight: 800">$59.00</div>
+              </div>
+
+              <div class="status-cell">
+                <div class="muted">Recovery</div>
+                <div style="margin-top: 6px">
+                  <span class="status-label recovered">Recovered • 2d ago</span>
+                </div>
+              </div>
+
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 8px;
+                  align-items: flex-end;
+                "
+              >
+                <button class="action-btn">Receipt</button>
+                <button class="action-btn">Profile</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- RIGHT: Detail preview -->
+      <aside class="preview" aria-label="Cart preview">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <div>
+            <h3>Selected cart</h3>
+            <div class="meta">Jane Doe • Abandoned 1 hour ago</div>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button class="action-btn">History</button>
+            <button class="action-btn primary">Send email</button>
+          </div>
+        </div>
+
+        <div class="items">
+          <div class="item">
+            <div class="thumb">❖</div>
+            <div style="flex: 1">
+              <div style="font-weight: 700">Wireless Headphones</div>
+              <div class="muted">Color: Black • Qty: 1</div>
+            </div>
+            <div style="font-weight: 800">$129</div>
+          </div>
+
+          <div class="item">
+            <div class="thumb">◈</div>
+            <div style="flex: 1">
+              <div style="font-weight: 700">Charging Stand</div>
+              <div class="muted">Color: White • Qty: 1</div>
+            </div>
+            <div style="font-weight: 800">$70</div>
+          </div>
+        </div>
+
+        <div class="summary">
+          <div>
+            <div class="muted">Subtotal</div>
+            <div style="font-weight: 800; font-size: 18px">$199.00</div>
+          </div>
+          <div style="text-align: right">
+            <div class="muted">Recovery status</div>
+            <div style="margin-top: 6px">
+              <span class="status-label sent">Email sent • 1h</span>
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; margin-top: 10px">
+          <button class="action-btn">Add note</button>
+          <button class="action-btn">Create offer</button>
+          <button class="action-btn primary">Send targeted email</button>
+        </div>
+      </aside>
+    </div>
+  </body>
+</html>
